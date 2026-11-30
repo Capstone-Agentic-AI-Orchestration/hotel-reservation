@@ -21,3 +21,12 @@ app.use(express.json());
 app.get('/health', (_req, res) => {
   res.json({ status: 'ok' });
 });
+
+const rooms = [
+  { id: 'room-101', name: 'Room 101', status: 'available' },
+  { id: 'room-102', name: 'Room 102', status: 'unavailable' },
+] as const;
+
+app.get('/api/rooms', (_req, res) => {
+  res.json({ rooms });
+});
